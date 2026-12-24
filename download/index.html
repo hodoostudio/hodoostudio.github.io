@@ -91,6 +91,17 @@
         height: 52px;
         width: auto;
       }
+      .try {
+        display: inline-block;
+        margin-top: 24px;
+        padding: 6px 4px;
+        font-size: 15px;
+        color: #1e2430;
+        text-underline-offset: 4px;
+      }
+      .try[hidden] {
+        display: none;
+      }
     </style>
   </head>
   <body>
@@ -107,6 +118,9 @@
           ><img src="google-play-ko.png" alt="Google Play에서 다운로드" height="52"
         /></a>
       </div>
+      <a class="try" id="try" href="https://dogweather.pages.dev/" hidden
+        >깔지 않고 지금 산책 등급 보기</a
+      >
     </main>
     <script>
       // 광고 · 프로필 링크는 /download/?c=<캠페인> — c 는 App Store 캠페인(ct)과 Play UTM(utm_campaign)에 그대로 붙는다.
@@ -150,7 +164,10 @@
               (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
             ? 'ios'
             : '';
-        if (!os) return;
+        if (!os) {
+          document.getElementById('try').hidden = false;
+          return;
+        }
 
         document.getElementById('status').innerHTML =
           (os === 'ios' ? 'App Store' : 'Google Play') +
